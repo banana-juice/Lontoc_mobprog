@@ -4,7 +4,22 @@ import 'package:lontoc_mobprog/widgets/custom_button.dart';
 import 'package:lontoc_mobprog/widgets/custom_info.dart';
 import 'package:lontoc_mobprog/widgets/custom_text.dart';
 import 'package:lontoc_mobprog/widgets/post_card.dart';
+import 'package:lontoc_mobprog/widgets/post_image.dart';
+import 'package:lontoc_mobprog/widgets/user_avatar.dart';
 import 'package:material_ui/material_ui.dart';
+
+// Photos for the Photos tab. Each one can be an asset path or a network URL.
+// The idol photos come from Wikimedia Commons; credits are in README.md.
+const List<String> _photos = [
+  'assets/images/minji.jpg',
+  'https://picsum.photos/seed/photo1/400/400',
+  'assets/images/jihyo.jpg',
+  'assets/images/sakura.jpg',
+  'https://picsum.photos/seed/photo2/400/400',
+  'assets/images/chaewon.jpg',
+  'assets/images/haerin.jpg',
+  'https://picsum.photos/seed/photo3/400/400',
+];
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -14,6 +29,10 @@ class ProfileScreen extends StatefulWidget {
 }
 
 class _ProfileScreenState extends State<ProfileScreen> {
+  // Height of the tab content. The page scrolls as a whole, so the tabs get
+  // a fixed height instead of their own scroll area.
+  static const double _tabContentHeight = 2000;
+
   @override
   Widget build(BuildContext context) {
     return DefaultTabController(
@@ -27,17 +46,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
               Stack(
                 clipBehavior: Clip.none,
                 children: [
-                  Container(
+                  // Cover photo (asset or network, grey box if it fails).
+                  PostImage(
+                    imagePath: profileCover,
                     height: 200,
-                    decoration: BoxDecoration(
-                      color: Colors.grey[300],
-                      image: const DecorationImage(
-                        image: NetworkImage(
-                          'https://picsum.photos/seed/profile_cover/800/400',
-                        ),
-                        fit: BoxFit.cover,
-                      ),
-                    ),
+                    borderRadius: 0,
+                    alignment: Alignment.center,
                   ),
                   Positioned(
                     bottom: -50,
@@ -45,11 +59,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     child: Stack(
                       alignment: Alignment.center,
                       children: [
-                        CircleAvatar(
-                          radius: ScreenUtil().setWidth(50),
-                          backgroundImage: const NetworkImage(
-                            'https://api.dicebear.com/9.x/avataaars/png?seed=Victor',
-                          ),
+                        // Falls back to the initials of the profile name.
+                        const UserAvatar(
+                          imagePath: profileAvatar,
+                          userName: profileName,
+                          radius: 50,
                         ),
                         Positioned(
                           bottom: 0,
@@ -78,7 +92,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     CustomText(
-                      text: 'Victor Von Doom',
+                      text: profileName,
                       fontSize: ScreenUtil().setSp(15),
                       color: Colors.black,
                       fontWeight: FontWeight.bold,
@@ -87,7 +101,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     Row(
                       children: [
                         CustomText(
-                          text: '3K',
+                          text: profileFollowers,
                           fontSize: ScreenUtil().setSp(15),
                           color: Colors.black,
                           fontWeight: FontWeight.bold,
@@ -107,7 +121,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         ),
                         SizedBox(width: ScreenUtil().setWidth(5)),
                         CustomText(
-                          text: '500',
+                          text: profileFollowing,
                           fontSize: ScreenUtil().setSp(15),
                           color: Colors.black,
                           fontWeight: FontWeight.bold,
@@ -171,8 +185,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 ],
               ),
               SizedBox(
-                height: ScreenUtil().setHeight(2000),
-                child: TabBarView(children: [_posts(), _about(), _photos()]),
+                height: ScreenUtil().setHeight(_tabContentHeight),
+                child: TabBarView(
+                  children: [_postsTab(), _aboutTab(), _photosTab()],
+                ),
               ),
             ],
           ),
@@ -181,97 +197,93 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
-  Widget _posts() {
+  // Posts tab: the same PostCard widget as the newsfeed.
+  Widget _postsTab() {
     final now = DateTime.now();
     return Column(
       children: [
         PostCard(
-          userName: 'Victor Von Doom',
-          postContent: 'Exploring the mysteries of the multiverse.',
-          date: now.subtract(const Duration(hours: 3)),
-          numOfLikes: 1200,
-          avatarImage: 'https://api.dicebear.com/9.x/avataaars/png?seed=Victor',
+          userName: profileName,
+          postContent:
+              'Finished Laboratory Activity 3A! The profile now has Posts, '
+              'About and Photos tabs 🎉',
+          date: now.subtract(const Duration(minutes: 25)),
+          numOfLikes: 48,
+          numOfComments: 6,
+          avatarImage: profileAvatar,
+          currentUserAvatarImage: profileAvatar,
+          imagePath: 'https://picsum.photos/seed/profile_post/800/500',
         ),
         PostCard(
-          userName: 'Victor Von Doom',
-          postContent: 'Unveiling the secrets of time travel.',
+          userName: profileName,
+          postContent: 'Listening to NewJeans on repeat today 🐰',
           date: now.subtract(const Duration(days: 1)),
-          numOfLikes: 850,
-          avatarImage: 'https://api.dicebear.com/9.x/avataaars/png?seed=Victor',
+          numOfLikes: 120,
+          numOfComments: 14,
+          avatarImage: profileAvatar,
+          currentUserAvatarImage: profileAvatar,
         ),
         PostCard(
-          userName: 'Victor Von Doom',
-          postContent: 'Mastering the art of interdimensional travel.',
-          date: now.subtract(const Duration(days: 2)),
-          numOfLikes: 950,
-          avatarImage: 'https://api.dicebear.com/9.x/avataaars/png?seed=Victor',
+          userName: profileName,
+          postContent: 'Learning Flutter one widget at a time 💙',
+          date: now.subtract(const Duration(days: 3)),
+          numOfLikes: 87,
+          numOfComments: 9,
+          avatarImage: profileAvatar,
+          currentUserAvatarImage: profileAvatar,
         ),
       ],
     );
   }
 
-  Widget _about() {
+  // About tab: one CustomInfo row per detail.
+  Widget _aboutTab() {
     return Column(
       children: const [
         CustomInfo(
           name: 'Works',
-          post: 'King of Latveria',
-          description: 'Ruler of the nation of Latveria',
-          avatarImage: 'https://api.dicebear.com/9.x/avataaars/png?seed=Victor',
+          post: 'Student',
+          description: 'Learning Flutter in Mobile Programming',
+          icon: Icons.work,
         ),
         CustomInfo(
           name: 'Education',
-          post: 'Doctorate in Science',
-          description: 'Studied at Empire State University',
-          avatarImage: 'https://api.dicebear.com/9.x/avataaars/png?seed=Victor',
+          post: 'College student',
+          description: 'Taking Mobile Programming this semester',
+          icon: Icons.school,
         ),
         CustomInfo(
           name: 'Hobbies',
-          post: 'Inventing and Experimenting',
-          description: 'Passionate about scientific research and innovation',
-          avatarImage: 'https://api.dicebear.com/9.x/avataaars/png?seed=Victor',
+          post: 'Listening to K-pop',
+          description: 'Building apps and collecting idol photos',
+          icon: Icons.music_note,
+        ),
+        CustomInfo(
+          name: 'Favorite groups',
+          post: 'NewJeans, aespa, TWICE',
+          description: 'Also listens to LE SSERAFIM',
+          icon: Icons.favorite,
         ),
       ],
     );
   }
 
-  Widget _photos() {
-    return GridView.count(
+  // Photos tab: a GridView with two columns.
+  Widget _photosTab() {
+    return GridView.builder(
       primary: false,
       padding: const EdgeInsets.all(20),
-      crossAxisSpacing: 10,
-      mainAxisSpacing: 10,
-      crossAxisCount: 2,
-      children: <Widget>[
-        Image.network(
-          'https://picsum.photos/seed/photo1/200/300',
-          fit: BoxFit.cover,
-        ),
-        Container(
-          padding: const EdgeInsets.all(8),
-          color: Colors.teal[100],
-          child: Image.network(
-            'https://picsum.photos/seed/photo2/200/300',
-            fit: BoxFit.cover,
-          ),
-        ),
-        Container(
-          padding: const EdgeInsets.all(8),
-          color: Colors.teal[200],
-          child: Image.network(
-            'https://picsum.photos/seed/photo3/200/300',
-            fit: BoxFit.cover,
-          ),
-        ),
-        Container(
-          padding: const EdgeInsets.all(8),
-          color: Colors.teal[300],
-          child: Image.network(
-            'https://picsum.photos/seed/photo4/200/300',
-            fit: BoxFit.cover,
-          ),
-        ),
-      ],
+      itemCount: _photos.length,
+      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 2,
+        crossAxisSpacing: 10,
+        mainAxisSpacing: 10,
+      ),
+      itemBuilder: (context, index) {
+        // PostImage loads an asset or a network image and shows a
+        // placeholder if the path is empty or the image fails.
+        return PostImage(imagePath: _photos[index], height: double.infinity);
+      },
     );
   }
 }

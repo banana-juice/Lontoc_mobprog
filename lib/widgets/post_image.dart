@@ -5,11 +5,12 @@ import 'package:material_ui/material_ui.dart';
 /// Reusable widget for the post image area.
 ///
 /// Accepts either a network URL (starts with "http") or an asset path
-/// (e.g. 'assets/images/iron_man.jpg') and shows a loading indicator
-/// and an error placeholder.
+/// (e.g. 'assets/images/minji.jpg') and shows a loading indicator
+/// and an error placeholder. An empty path shows the same placeholder.
 class PostImage extends StatelessWidget {
   final String imagePath;
   final double? height;
+  final double? borderRadius;
   final BoxFit fit;
   final Alignment alignment;
 
@@ -17,6 +18,7 @@ class PostImage extends StatelessWidget {
     super.key,
     required this.imagePath,
     this.height,
+    this.borderRadius,
     this.fit = BoxFit.cover,
     this.alignment = const Alignment(0, -0.7),
   });
@@ -26,13 +28,34 @@ class PostImage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final imageHeight = height ?? ScreenUtil().setHeight(220);
+    final radius = borderRadius ?? ScreenUtil().setSp(8);
+
+    Widget fallback() => Container(
+      height: imageHeight,
+      width: double.infinity,
+      color: Colors.grey[300],
+      alignment: Alignment.center,
+      child: Icon(
+        Icons.broken_image,
+        color: Colors.grey,
+        size: ScreenUtil().setSp(40),
+      ),
+    );
+
+    // Nothing to load: show the placeholder instead of a failed request.
+    if (imagePath.trim().isEmpty) {
+      return ClipRRect(
+        borderRadius: BorderRadius.circular(radius),
+        child: fallback(),
+      );
+    }
 
     final ImageProvider provider = _isNetwork
         ? NetworkImage(imagePath)
         : AssetImage(imagePath) as ImageProvider;
 
     return ClipRRect(
-      borderRadius: BorderRadius.circular(ScreenUtil().setSp(8)),
+      borderRadius: BorderRadius.circular(radius),
       child: Image(
         image: provider,
         width: double.infinity,
@@ -53,16 +76,7 @@ class PostImage extends StatelessWidget {
             ),
           );
         },
-        errorBuilder: (context, error, stackTrace) => Container(
-          height: imageHeight,
-          color: Colors.grey[300],
-          alignment: Alignment.center,
-          child: Icon(
-            Icons.broken_image,
-            color: Colors.grey,
-            size: ScreenUtil().setSp(40),
-          ),
-        ),
+        errorBuilder: (context, error, stackTrace) => fallback(),
       ),
     );
   }

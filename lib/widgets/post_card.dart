@@ -52,6 +52,10 @@ class PostCard extends StatelessWidget {
     return '${_months[date.month - 1]} ${date.day}, ${date.year}';
   }
 
+  // An empty string counts as "no image", the same as null.
+  bool get _hasImage => imagePath != null && imagePath!.trim().isNotEmpty;
+  bool get _hasCredit => photoCredit != null && photoCredit!.trim().isNotEmpty;
+
   @override
   Widget build(BuildContext context) {
     final screenUtilSp = ScreenUtil().setSp(10);
@@ -112,11 +116,11 @@ class PostCard extends StatelessWidget {
               color: Colors.black,
             ),
             SizedBox(height: ScreenUtil().setHeight(5)),
-            if (imagePath != null)
+            if (_hasImage)
               PostImage(imagePath: imagePath!)
             else if (hasPlaceholder)
               const PostPlaceholder(),
-            if (imagePath != null && photoCredit != null)
+            if (_hasImage && _hasCredit)
               Padding(
                 padding: EdgeInsets.only(
                   top: ScreenUtil().setHeight(3),

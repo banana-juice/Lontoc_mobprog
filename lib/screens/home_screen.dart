@@ -23,7 +23,7 @@ class _HomeScreenState extends State<HomeScreen> {
     appName,
     'Idols',
     'Notifications',
-    'Profile',
+    profileName,
   ];
 
   @override

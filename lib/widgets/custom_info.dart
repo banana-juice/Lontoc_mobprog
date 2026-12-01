@@ -1,10 +1,14 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:lontoc_mobprog/constants.dart';
 import 'package:lontoc_mobprog/widgets/custom_text.dart';
 import 'package:lontoc_mobprog/widgets/user_avatar.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// One row of information: a picture, a title ([name]), a middle line
 /// ([post]) and a small italic line ([description]).
+///
+/// The picture is [avatarImage] (an asset path or a network URL, with the
+/// initials of [name] as a fallback) or, when [icon] is given, that icon.
 ///
 /// It is used for the notification list and for the About tab of the
 /// profile. Formerly `NotificationCard` (notification.dart).
@@ -13,6 +17,7 @@ class CustomInfo extends StatelessWidget {
   final String post;
   final String description;
   final String? avatarImage;
+  final IconData? icon;
   final VoidCallback? onTap;
 
   const CustomInfo({
@@ -21,6 +26,7 @@ class CustomInfo extends StatelessWidget {
     required this.post,
     required this.description,
     this.avatarImage,
+    this.icon,
     this.onTap,
   });
 
@@ -35,7 +41,14 @@ class CustomInfo extends StatelessWidget {
         ),
         child: Row(
           children: [
-            UserAvatar(imagePath: avatarImage, userName: name),
+            if (icon != null)
+              CircleAvatar(
+                radius: ScreenUtil().setSp(20),
+                backgroundColor: appTextLight,
+                child: Icon(icon, color: appPrimary),
+              )
+            else
+              UserAvatar(imagePath: avatarImage, userName: name),
             SizedBox(width: ScreenUtil().setWidth(10)),
             Expanded(
               child: Column(

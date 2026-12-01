@@ -1,13 +1,17 @@
+import 'package:lontoc_mobprog/constants.dart';
 import 'package:lontoc_mobprog/widgets/post_card.dart';
 import 'package:material_ui/material_ui.dart';
 
-// Images live in assets/images/.
+// Images can be an asset path (assets/images/...) or a network URL (http...).
+// A null or empty value falls back to the initials (avatar) or no image (post).
 // All idol photos come from Wikimedia Commons; credits are in README.md.
 const String _karinaAvatar = 'assets/images/karina.jpg';
 const String _winterAvatar = 'assets/images/winter.jpg';
 const String _winterPost = 'assets/images/winter_post.jpg';
-const String _myAvatar =
-    'assets/images/my_avatar.jpg'; // optional; falls back to initials
+const String _myAvatar = profileAvatar; // network image from constants.dart
+const String _networkAvatar =
+    'https://api.dicebear.com/9.x/avataaars/png?seed=Facebook';
+const String _networkPost = 'https://picsum.photos/seed/newsfeed_post/800/500';
 const String _minjiPhoto = 'assets/images/minji.jpg';
 const String _haerinPhoto = 'assets/images/haerin.jpg';
 const String _jihyoPhoto = 'assets/images/jihyo.jpg';
@@ -54,6 +58,17 @@ class _NewsfeedScreenState extends State<NewsfeedScreen>
         imagePath: _minjiPhoto,
         photoCredit: _minjiCredit,
       ),
+      // Avatar and photo both come from the network.
+      PostCard(
+        userName: 'Facebook Team',
+        postContent: 'Photos on the newsfeed can come from the internet too 🌐',
+        date: now.subtract(const Duration(hours: 1)),
+        numOfLikes: 2300,
+        numOfComments: 120,
+        avatarImage: _networkAvatar,
+        currentUserAvatarImage: _myAvatar,
+        imagePath: _networkPost,
+      ),
       PostCard(
         userName: 'Karina',
         postContent: 'Ready for the stage tonight! 💙 #aespa',
@@ -75,6 +90,18 @@ class _NewsfeedScreenState extends State<NewsfeedScreen>
         currentUserAvatarImage: _myAvatar,
         imagePath: _jihyoPhoto,
         photoCredit: _jihyoCredit,
+      ),
+      // Empty avatar and empty image: falls back to initials and no photo.
+      PostCard(
+        userName: 'Anonymous Fan',
+        postContent:
+            'No profile photo and no picture, and the post still fits.',
+        date: now.subtract(const Duration(hours: 8)),
+        numOfLikes: 340,
+        numOfComments: 21,
+        avatarImage: '',
+        currentUserAvatarImage: _myAvatar,
+        imagePath: '',
       ),
       PostCard(
         userName: 'Kang Haerin',

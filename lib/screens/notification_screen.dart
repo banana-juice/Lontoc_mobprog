@@ -4,13 +4,20 @@ import 'package:material_ui/material_ui.dart';
 class NotificationScreen extends StatelessWidget {
   const NotificationScreen({super.key});
 
-  // Sample notifications (made up for this activity).
+  // Sample notifications (made up for this activity). avatarImage can be an
+  // asset path or a network URL; if it is empty, the initials are shown.
   static const List<CustomInfo> _notifications = [
     CustomInfo(
       name: 'Kim Minji',
       avatarImage: 'assets/images/minji.jpg',
       post: 'Post: Good morning!',
       description: 'Shared a new post',
+    ),
+    CustomInfo(
+      name: 'Facebook Team',
+      avatarImage: 'https://api.dicebear.com/9.x/avataaars/png?seed=Facebook',
+      post: 'Post: Welcome to Facebook',
+      description: 'Posted a photo from the internet',
     ),
     CustomInfo(
       name: 'Park Jihyo',
@@ -23,6 +30,12 @@ class NotificationScreen extends StatelessWidget {
       avatarImage: 'assets/images/haerin.jpg',
       post: 'Post: Found a cute cat',
       description: 'Added a new update',
+    ),
+    CustomInfo(
+      name: 'Anonymous Fan',
+      avatarImage: '',
+      post: 'Post: Hello everyone!',
+      description: 'Commented on your post',
     ),
     CustomInfo(
       name: 'Sakura Miyawaki',
