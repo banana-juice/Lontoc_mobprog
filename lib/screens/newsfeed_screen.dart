@@ -1,4 +1,4 @@
-import 'package:lontoc_mobprog/widgets/newsfeed_card.dart';
+import 'package:lontoc_mobprog/widgets/post_card.dart';
 import 'package:material_ui/material_ui.dart';
 
 // Images live in assets/images/.
@@ -37,83 +37,83 @@ class _NewsfeedScreenState extends State<NewsfeedScreen>
   @override
   bool get wantKeepAlive => true;
 
-  late final List<NewsfeedCard> _posts = _buildPosts(DateTime.now());
+  late final List<PostCard> _posts = _buildPosts(DateTime.now());
 
   // Sample posts (made up for this activity). Each one has its own date and
   // counts, and either a photo, a placeholder, or no image at all.
-  List<NewsfeedCard> _buildPosts(DateTime now) {
+  List<PostCard> _buildPosts(DateTime now) {
     return [
-      NewsfeedCard(
+      PostCard(
         userName: 'Kim Minji',
         postContent: 'Good morning! Have a lovely day, everyone 🐻 #NewJeans',
         date: now.subtract(const Duration(minutes: 25)),
         numOfLikes: 15200,
         numOfComments: 940,
-        avatarPath: _minjiPhoto,
-        currentUserAvatarPath: _myAvatar,
+        avatarImage: _minjiPhoto,
+        currentUserAvatarImage: _myAvatar,
         imagePath: _minjiPhoto,
         photoCredit: _minjiCredit,
       ),
-      NewsfeedCard(
+      PostCard(
         userName: 'Karina',
         postContent: 'Ready for the stage tonight! 💙 #aespa',
         date: now.subtract(const Duration(hours: 2)),
         numOfLikes: 12500,
         numOfComments: 860,
-        avatarPath: _karinaAvatar,
-        currentUserAvatarPath: _myAvatar,
+        avatarImage: _karinaAvatar,
+        currentUserAvatarImage: _myAvatar,
         imagePath: _karinaAvatar,
         photoCredit: _karinaCredit,
       ),
-      NewsfeedCard(
+      PostCard(
         userName: 'Park Jihyo',
         postContent: 'Practice done! Thank you for waiting, ONCE 🍭 #TWICE',
         date: now.subtract(const Duration(hours: 5)),
         numOfLikes: 18700,
         numOfComments: 1203,
-        avatarPath: _jihyoPhoto,
-        currentUserAvatarPath: _myAvatar,
+        avatarImage: _jihyoPhoto,
+        currentUserAvatarImage: _myAvatar,
         imagePath: _jihyoPhoto,
         photoCredit: _jihyoCredit,
       ),
-      NewsfeedCard(
+      PostCard(
         userName: 'Kang Haerin',
         postContent: 'Found a cute cat on the way home 🐱',
         date: now.subtract(const Duration(days: 1)),
         numOfLikes: 14300,
         numOfComments: 778,
-        avatarPath: _haerinPhoto,
-        currentUserAvatarPath: _myAvatar,
+        avatarImage: _haerinPhoto,
+        currentUserAvatarImage: _myAvatar,
         hasPlaceholder: true,
       ),
-      NewsfeedCard(
+      PostCard(
         userName: 'Sakura Miyawaki',
         postContent: 'Finished a new crochet project today 🧶 #LESSERAFIM',
         date: now.subtract(const Duration(days: 3)),
         numOfLikes: 11800,
         numOfComments: 645,
-        avatarPath: _sakuraPhoto,
-        currentUserAvatarPath: _myAvatar,
+        avatarImage: _sakuraPhoto,
+        currentUserAvatarImage: _myAvatar,
         imagePath: _sakuraPhoto,
         photoCredit: _sakuraCredit,
       ),
-      NewsfeedCard(
+      PostCard(
         userName: 'Kim Chaewon',
         postContent: 'See you at the next show! Stay healthy 🤍 #FEARNOT',
         date: DateTime(2026, 11, 18),
         numOfLikes: 13400,
         numOfComments: 702,
-        avatarPath: _chaewonPhoto,
-        currentUserAvatarPath: _myAvatar,
+        avatarImage: _chaewonPhoto,
+        currentUserAvatarImage: _myAvatar,
       ),
-      NewsfeedCard(
+      PostCard(
         userName: 'Winter',
         postContent: 'Winter is here ❄️ Thank you for always being with us!',
         date: DateTime(2026, 11, 15),
         numOfLikes: 9800,
         numOfComments: 532,
-        avatarPath: _winterAvatar,
-        currentUserAvatarPath: _myAvatar,
+        avatarImage: _winterAvatar,
+        currentUserAvatarImage: _myAvatar,
         imagePath: _winterPost,
         photoCredit: _winterCredit,
       ),

@@ -3,23 +3,24 @@ import 'package:lontoc_mobprog/widgets/custom_text.dart';
 import 'package:lontoc_mobprog/widgets/user_avatar.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// One row of the notification list.
+/// One row of information: a picture, a title ([name]), a middle line
+/// ([post]) and a small italic line ([description]).
 ///
-/// Named NotificationCard because Flutter already has a class called
-/// Notification.
-class NotificationCard extends StatelessWidget {
+/// It is used for the notification list and for the About tab of the
+/// profile. Formerly `NotificationCard` (notification.dart).
+class CustomInfo extends StatelessWidget {
   final String name;
   final String post;
   final String description;
-  final String? avatarPath;
+  final String? avatarImage;
   final VoidCallback? onTap;
 
-  const NotificationCard({
+  const CustomInfo({
     super.key,
     required this.name,
     required this.post,
     required this.description,
-    this.avatarPath,
+    this.avatarImage,
     this.onTap,
   });
 
@@ -34,7 +35,7 @@ class NotificationCard extends StatelessWidget {
         ),
         child: Row(
           children: [
-            UserAvatar(imagePath: avatarPath, userName: name),
+            UserAvatar(imagePath: avatarImage, userName: name),
             SizedBox(width: ScreenUtil().setWidth(10)),
             Expanded(
               child: Column(
@@ -47,7 +48,7 @@ class NotificationCard extends StatelessWidget {
                     fontWeight: FontWeight.bold,
                   ),
                   CustomText(
-                    text: 'Post: $post',
+                    text: post,
                     fontSize: ScreenUtil().setSp(12),
                     color: Colors.black87,
                   ),

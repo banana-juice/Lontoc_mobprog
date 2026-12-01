@@ -5,21 +5,21 @@ import 'package:lontoc_mobprog/widgets/post_image.dart';
 import 'package:lontoc_mobprog/widgets/user_avatar.dart';
 import 'package:material_ui/material_ui.dart';
 
-class NewsfeedCard extends StatelessWidget {
+class PostCard extends StatelessWidget {
   final String userName;
   final String postContent;
   final DateTime date;
   final int? numOfLikes;
   final int? numOfComments;
   final String? imagePath;
-  final String? avatarPath;
-  final String? currentUserAvatarPath;
+  final String? avatarImage;
+  final String? currentUserAvatarImage;
   final String? photoCredit;
 
   /// Shows a placeholder box when the post has no [imagePath] yet.
   final bool hasPlaceholder;
 
-  const NewsfeedCard({
+  const PostCard({
     super.key,
     required this.userName,
     required this.postContent,
@@ -27,8 +27,8 @@ class NewsfeedCard extends StatelessWidget {
     this.numOfLikes,
     this.numOfComments,
     this.imagePath,
-    this.avatarPath,
-    this.currentUserAvatarPath,
+    this.avatarImage,
+    this.currentUserAvatarImage,
     this.photoCredit,
     this.hasPlaceholder = false,
   });
@@ -70,7 +70,7 @@ class NewsfeedCard extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                UserAvatar(imagePath: avatarPath, userName: userName),
+                UserAvatar(imagePath: avatarImage, userName: userName),
                 SizedBox(width: screenUtilWidth),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -145,7 +145,7 @@ class NewsfeedCard extends StatelessWidget {
             Row(
               children: [
                 UserAvatar(
-                  imagePath: currentUserAvatarPath,
+                  imagePath: currentUserAvatarImage,
                   userName: 'Me',
                   radius: 15,
                 ),

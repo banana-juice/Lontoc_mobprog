@@ -1,39 +1,39 @@
-import 'package:lontoc_mobprog/widgets/notification.dart';
+import 'package:lontoc_mobprog/widgets/custom_info.dart';
 import 'package:material_ui/material_ui.dart';
 
 class NotificationScreen extends StatelessWidget {
   const NotificationScreen({super.key});
 
   // Sample notifications (made up for this activity).
-  static const List<NotificationCard> _notifications = [
-    NotificationCard(
+  static const List<CustomInfo> _notifications = [
+    CustomInfo(
       name: 'Kim Minji',
-      avatarPath: 'assets/images/minji.jpg',
-      post: 'Good morning!',
+      avatarImage: 'assets/images/minji.jpg',
+      post: 'Post: Good morning!',
       description: 'Shared a new post',
     ),
-    NotificationCard(
+    CustomInfo(
       name: 'Park Jihyo',
-      avatarPath: 'assets/images/jihyo.jpg',
-      post: 'Practice done!',
+      avatarImage: 'assets/images/jihyo.jpg',
+      post: 'Post: Practice done!',
       description: 'Shared a new post',
     ),
-    NotificationCard(
+    CustomInfo(
       name: 'Kang Haerin',
-      avatarPath: 'assets/images/haerin.jpg',
-      post: 'Found a cute cat',
+      avatarImage: 'assets/images/haerin.jpg',
+      post: 'Post: Found a cute cat',
       description: 'Added a new update',
     ),
-    NotificationCard(
+    CustomInfo(
       name: 'Sakura Miyawaki',
-      avatarPath: 'assets/images/sakura.jpg',
-      post: 'New crochet project',
+      avatarImage: 'assets/images/sakura.jpg',
+      post: 'Post: New crochet project',
       description: 'Added a new update',
     ),
-    NotificationCard(
+    CustomInfo(
       name: 'Kim Chaewon',
-      avatarPath: 'assets/images/chaewon.jpg',
-      post: 'See you at the next show!',
+      avatarImage: 'assets/images/chaewon.jpg',
+      post: 'Post: See you at the next show!',
       description: 'Mentioned FEARNOT in a post',
     ),
   ];
