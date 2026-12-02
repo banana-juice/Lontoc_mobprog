@@ -52,12 +52,6 @@ lib/
 
 The screenshots were taken from a web build of the app in a 412 x 715 phone-sized Chrome window. The same code runs on a phone or an emulator.
 
-#### Before enhancement (the replicated snippet)
-
-| Posts | About | Photos |
-| --- | --- | --- |
-| <img src="screenshots/lab3a/before/01_posts.png" width="200" alt="Profile, Posts tab, before enhancement"> | <img src="screenshots/lab3a/before/02_about.png" width="200" alt="Profile, About tab, before enhancement"> | <img src="screenshots/lab3a/before/03_photos.png" width="200" alt="Profile, Photos tab, before enhancement"> |
-
 #### After enhancement
 
 | Posts | About | Photos |
