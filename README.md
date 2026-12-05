@@ -102,6 +102,28 @@ Tapping a post card or a notification did nothing yet.
 | --- | --- | --- |
 | <img src="screenshots/lab4a/after/04_notifications.png" width="200" alt="Notifications with photos and a person icon"> | <img src="screenshots/lab4a/after/05_notification_detail.png" width="200" alt="Detail screen opened from a notification, liked: 12501"> | <img src="screenshots/lab4a/after/06_detail_no_photo.png" width="200" alt="Detail screen of a post without a photo, liked: 341"> |
 
+### Enhancement screenshots
+
+The outline colours follow the activity sheet: blue for the `PostCard`, tan for the notification and green for the like button.
+
+**Enhancement 1: the `PostCard` is clickable (same as the notification).** Tapping the card opens its detail screen.
+
+| Tap the post card | The detail screen opens |
+| --- | --- |
+| <img src="screenshots/lab4a/enhancements/1a_postcard_before_tap.png" width="200" alt="Newsfeed with the post card outlined"> | <img src="screenshots/lab4a/enhancements/1b_postcard_opens_detail.png" width="200" alt="Detail screen opened from the post card"> |
+
+**Enhancement 2: the notification icon is an image (a person icon if there is no image).** The rows show the idol's photo. The Facebook Team row shows the person icon here only because the sandbox cannot load its network image; the Anonymous Fan row has no image at all.
+
+| Notifications |
+| --- |
+| <img src="screenshots/lab4a/enhancements/2_notification_images.png" width="200" alt="Notification list with photos and person icons"> |
+
+**Enhancement 3: the number of likes on the `DetailScreen` goes up when the like button is clicked.**
+
+| Before the click: 15200 | After the click: 15201 |
+| --- | --- |
+| <img src="screenshots/lab4a/enhancements/3a_likes_before_click.png" width="200" alt="Detail screen with 15200 likes"> | <img src="screenshots/lab4a/enhancements/3b_likes_after_click.png" width="200" alt="Detail screen with 15201 likes"> |
+
 ### Laboratory Discussion
 
 #### The detail screen
