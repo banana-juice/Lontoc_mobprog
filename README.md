@@ -62,6 +62,24 @@ lib/
 └── main.dart
 ```
 
+### Before and after
+
+| | Before | After |
+| --- | --- | --- |
+| Tap a post card | Nothing happens | Opens the `DetailScreen` |
+| Tap a notification | Nothing happens | Opens the `DetailScreen` |
+| Notification picture | Initials when there is no image | Photo, or a person icon when there is no image |
+| Likes on the detail screen | No detail screen | +1 when like is tapped, shared with the card |
+| Author row | Written inside `PostCard` | Shared `PostHeader` (card and detail) |
+
+```text
+BEFORE                              AFTER
+PostCard      (not tappable)        PostCard ──┐
+CustomInfo    (not tappable)                   ├─ tap ─▶ DetailScreen ─ LikeButton ─▶ +1
+                                    CustomInfo ┘                │
+                                                   shared LikeModel (provider) ◀── card count
+```
+
 ### Screenshots
 
 The screenshots were taken from a web build of the app in a 412 x 715 phone-sized Chrome window. The same code runs on a phone or an emulator. The sandbox that took them cannot reach picsum.photos or DiceBear, so those two network images show their fallback (initials, a person icon or a grey box) instead of the picture.
