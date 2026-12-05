@@ -12,6 +12,7 @@ dependencies:
   # important!
   flutter_screenutil: ^5.9.3
   material_ui: ^1.11.1
+  provider: ^6.1.5+1
 
 dev_dependencies:
   flutter_test:

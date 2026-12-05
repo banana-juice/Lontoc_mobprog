@@ -5,6 +5,7 @@ A Facebook-style app of K-pop idols, built with Flutter for Mobile Programming. 
 Repository: <https://github.com/banana-juice/Lontoc_mobprog>
 
 - [Branches](#branches)
+- [Laboratory Activity 4A: Detail Screen and Code Reusability](#laboratory-activity-4a-detail-screen-and-code-reusability)
 - [Laboratory Activity 3A: Profile Screen and Reusable Widgets](#laboratory-activity-3a-profile-screen-and-reusable-widgets)
 - [Laboratory Activity 2A: List Widgets](#laboratory-activity-2a-list-widgets)
 - [Laboratory Activity 1A: File Structuring | Design Pattern](#laboratory-activity-1a-file-structuring--design-pattern)
@@ -19,6 +20,110 @@ Each laboratory activity has its own branch, and `main` has the latest work.
 | `lontoc_laboratory_1A` | Laboratory Activity 1A: File Structuring and Design Pattern |
 | `lontoc_laboratory_2A` | Laboratory Activity 2A: List Widgets |
 | `lontoc_laboratory_3A` | Laboratory Activity 3A: Profile Screen and Reusable Widgets |
+| `lontoc_laboratory_4A` | Laboratory Activity 4A: Detail Screen and Code Reusability |
+
+## Laboratory Activity 4A: Detail Screen and Code Reusability
+
+Branch: `lontoc_laboratory_4A`
+
+**Objectives:** design a detail screen for the social media app, reuse code instead of copying it, and revise the existing code to fit the new screen.
+
+The activity has two parts. First the snippet was replicated and run as it was (the "before" screenshots). Then the three enhancements were added:
+
+| Enhancement | Result |
+| --- | --- |
+| 1. Make the `PostCard` clickable, the same as the notification | Tapping anywhere on a post card opens its `DetailScreen`. |
+| 2. Show the notification icon as an image (a person icon if there is no image) | A notification shows the idol's photo, or a person icon when there is none. |
+| 3. The number of likes on the `DetailScreen` goes up when the like button is clicked | Tapping like adds one (and tapping again takes it back). |
+
+### File structure
+
+One screen and one widget were added (`detail_screen.dart` and `post_header.dart`). `provider` was added to `pubspec.yaml`, as the activity asks. `assets/icons/` was created because `pubspec.yaml` already lists it.
+
+```text
+lib/
+├── screens/
+│   ├── detail_screen.dart        (new)
+│   ├── home_screen.dart
+│   ├── idols_screen.dart
+│   ├── newsfeed_screen.dart
+│   ├── notification_screen.dart
+│   └── profile_screen.dart
+├── widgets/
+│   ├── custom_button.dart
+│   ├── custom_info.dart          (taps open the DetailScreen)
+│   ├── custom_text.dart
+│   ├── post_action_button.dart   (LikeModel + LikeButton)
+│   ├── post_card.dart            (taps open the DetailScreen)
+│   ├── post_header.dart          (new)
+│   ├── post_image.dart
+│   └── user_avatar.dart
+├── constants.dart
+└── main.dart
+```
+
+### Screenshots
+
+The screenshots were taken from a web build of the app in a 412 x 715 phone-sized Chrome window. The same code runs on a phone or an emulator. The sandbox that took them cannot reach picsum.photos or DiceBear, so those two network images show their fallback (initials, a person icon or a grey box) instead of the picture.
+
+#### Before enhancement (the replicated snippet)
+
+Tapping a post card or a notification did nothing yet.
+
+| Newsfeed | Notifications |
+| --- | --- |
+| <img src="screenshots/lab4a/before/01_home.png" width="200" alt="Newsfeed before the enhancement"> | <img src="screenshots/lab4a/before/02_notifications.png" width="200" alt="Notifications before the enhancement"> |
+
+#### After enhancement
+
+| Post card (liked on the detail screen) | Detail screen | Detail screen, liked |
+| --- | --- | --- |
+| <img src="screenshots/lab4a/after/01_home_liked_card.png" width="200" alt="The post card shows the like added on the detail screen"> | <img src="screenshots/lab4a/after/02_detail_screen.png" width="200" alt="Detail screen of Kim Minji's post"> | <img src="screenshots/lab4a/after/03_detail_liked.png" width="200" alt="Detail screen after tapping like: 15201"> |
+
+| Notifications | Notification opens the detail | Post without a photo |
+| --- | --- | --- |
+| <img src="screenshots/lab4a/after/04_notifications.png" width="200" alt="Notifications with photos and a person icon"> | <img src="screenshots/lab4a/after/05_notification_detail.png" width="200" alt="Detail screen opened from a notification, liked: 12501"> | <img src="screenshots/lab4a/after/06_detail_no_photo.png" width="200" alt="Detail screen of a post without a photo, liked: 341"> |
+
+### Laboratory Discussion
+
+#### The detail screen
+
+`DetailScreen` takes the username, post text, date, number of likes, photo and profile picture. From top to bottom it shows the photo (hidden if there is none), the author row, the post text, a `Divider` and the Like / Comment / Share row, inside a `SingleChildScrollView` so a tall photo can scroll. The `PostCard` and `CustomInfo` both build a `DetailScreen` with `Navigator.push(MaterialPageRoute(...))` and pass the values of the post they show.
+
+#### How the code is reused
+
+| Piece | Reused from | Where it is used now |
+| --- | --- | --- |
+| `PostHeader` (new) | The author row that was written inside `PostCard` | `PostCard` and `DetailScreen`, so the avatar, name, date and icons look the same on both. |
+| `PostImage` | The newsfeed | The photo of the `DetailScreen` (full width, `borderRadius: 0`, a taller `height`). It still loads assets and network URLs. |
+| `UserAvatar` | The newsfeed | The `PostHeader`, and the notification picture. A new optional `fallbackIcon` shows a person icon instead of the initials. |
+| `LikeButton`, `CommentButton`, `PostActionButton` | The post card | The action row of the `DetailScreen`. |
+| `CustomText`, `PostCard.formatDate` | Every screen | The same fonts and the same "25 minutes ago" dates on the detail screen and in the notifications. |
+| `CustomInfo` | Notifications and the profile About tab | Notifications open a detail screen. The About rows set `atProfiles: true`, so nothing opens for them. |
+
+#### How I accomplished the enhancements
+
+1. **Clickable `PostCard`.** The card content is wrapped in an `InkWell` whose `onTap` pushes the `DetailScreen`, the same way `CustomInfo` does. The Like, Comment and Share buttons inside still take their own taps.
+2. **Notification image or person icon.** `CustomInfo` shows the idol's photo through `UserAvatar`. `UserAvatar(fallbackIcon: Icons.person)` shows a person icon when the path is empty or the image fails to load. `CustomInfo` also shows the post date (`25 minutes ago`) like the sample output, and the notification data now carries the post's date, likes, text and photo so the detail screen has something to show.
+3. **Likes increase.** A small `LikeModel` (a `ChangeNotifier`) holds the number of likes and whether the post is liked. `LikeButton` reads it with `context.watch` (the `provider` package) and calls `toggle()` when it is pressed. A `PostCard` passes its own model to the `DetailScreen` it opens, so liking on the detail screen also changes the number on the card when you go back, and the other way round. A screen opened from a notification makes its own model. A like adds one and a second tap takes it back, as on Facebook.
+
+#### Challenges and how I addressed them
+
+| Challenge | Solution |
+| --- | --- |
+| The snippet's `DetailScreen` printed the text `'userName'` where the date should be (`text: 'userName'`). | Used a `DateTime` and the shared `PostCard.formatDate`, through `PostHeader`, so the real date is shown. |
+| The snippet used `fbDarkPrimary`, which does not exist in this project. | Used the project's own colours from `constants.dart` (`appDark` and `appPrimary`) through the reusable buttons. |
+| The snippet used `Image.network` and `NetworkImage`, but this app also has photos in `assets/images/`. | Reused `PostImage` and `UserAvatar`, which already pick an asset or a network image and handle an empty path or a failed load. |
+| The snippet's like button had an empty `onPressed` and the screen was a `StatelessWidget`. | Added `LikeModel` and `LikeButton` (state with `provider`) and made the `DetailScreen` a `StatefulWidget` that owns the model when none is passed in. |
+| The detail screen and the card could show different like counts. | They share one `LikeModel`. The card also keeps its state while it is scrolled out of view (`AutomaticKeepAliveClientMixin` in `PostCard`) so a like is not lost. |
+| The snippet's `CustomInfo` left `print(...)` in the tap handler and used `ScreenUtil().screenHeight` for a fixed container. | Dropped the `print`, used `atProfiles` to skip navigation, and let the `Scaffold` and `SingleChildScrollView` size the screen. |
+| The notification list was a `const` list, but a date such as "25 minutes ago" needs `DateTime.now()`. | The list is built by a method with the current time, like the newsfeed. |
+| Notification text such as `Post: Good morning!` is not the full post text for the detail screen. | Added an optional `postContent` to `CustomInfo`. It defaults to `post`. |
+| `flutter analyze` warned that `assets/icons/` did not exist. | Created the folder with a `.gitkeep` file. |
+
+#### Pictures
+
+The detail screen reuses the idol photos already in `assets/images/` (Minji, Haerin, Jihyo, Sakura, Chaewon, Karina, Winter). They are Wikimedia Commons photos under Creative Commons licenses, so the detail screen shows each credit under the photo (`photoCredit`), and the credits are listed in [Photo credits](#photo-credits). No new picture was added.
 
 ## Laboratory Activity 3A: Profile Screen and Reusable Widgets
 
@@ -321,4 +426,4 @@ Photos from Wikimedia Commons, some resized and cropped in the app.
 | `sakura.jpg` | K-POPIT | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | [Source](<https://commons.wikimedia.org/wiki/File:20230630_Sakura_(LE_SSERAFIM).jpg>) |
 | `chaewon.jpg` | MUSHROOM COMPANY | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | [Source](<https://commons.wikimedia.org/wiki/File:Kim_Chaewon_LE_SSERAFIM_220923.jpg>) |
 
-Credits for the Karina and Winter photos appear under their posts. The Photos tab of Laboratory Activity 3A reuses the photos above. The other pictures in that activity are loaded from the internet (picsum.photos photos and DiceBear avatars).
+Credits for the Karina and Winter photos appear under their posts. The Photos tab of Laboratory Activity 3A and the detail screen of Laboratory Activity 4A reuse the photos above. The other pictures in that activity are loaded from the internet (picsum.photos photos and DiceBear avatars).

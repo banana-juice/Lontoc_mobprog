@@ -18,16 +18,6 @@ const String _jihyoPhoto = 'assets/images/jihyo.jpg';
 const String _sakuraPhoto = 'assets/images/sakura.jpg';
 const String _chaewonPhoto = 'assets/images/chaewon.jpg';
 
-const String _minjiCredit = 'Photo: K-POPIT, CC BY 3.0, via Wikimedia Commons';
-const String _jihyoCredit =
-    'Photo: Pearly Gates Korea, CC BY 3.0, via Wikimedia Commons';
-const String _sakuraCredit = 'Photo: K-POPIT, CC BY 3.0, via Wikimedia Commons';
-
-const String _karinaCredit =
-    'Photo: snow plumflower, CC BY-SA 4.0, via Wikimedia Commons';
-const String _winterCredit =
-    'Photo: snow plumflower, CC BY-SA 2.0, via Wikimedia Commons';
-
 class NewsfeedScreen extends StatefulWidget {
   const NewsfeedScreen({super.key});
 
@@ -56,7 +46,7 @@ class _NewsfeedScreenState extends State<NewsfeedScreen>
         avatarImage: _minjiPhoto,
         currentUserAvatarImage: _myAvatar,
         imagePath: _minjiPhoto,
-        photoCredit: _minjiCredit,
+        photoCredit: minjiCredit,
       ),
       // Avatar and photo both come from the network.
       PostCard(
@@ -78,7 +68,7 @@ class _NewsfeedScreenState extends State<NewsfeedScreen>
         avatarImage: _karinaAvatar,
         currentUserAvatarImage: _myAvatar,
         imagePath: _karinaAvatar,
-        photoCredit: _karinaCredit,
+        photoCredit: karinaCredit,
       ),
       PostCard(
         userName: 'Park Jihyo',
@@ -89,7 +79,7 @@ class _NewsfeedScreenState extends State<NewsfeedScreen>
         avatarImage: _jihyoPhoto,
         currentUserAvatarImage: _myAvatar,
         imagePath: _jihyoPhoto,
-        photoCredit: _jihyoCredit,
+        photoCredit: jihyoCredit,
       ),
       // Empty avatar and empty image: falls back to initials and no photo.
       PostCard(
@@ -122,7 +112,7 @@ class _NewsfeedScreenState extends State<NewsfeedScreen>
         avatarImage: _sakuraPhoto,
         currentUserAvatarImage: _myAvatar,
         imagePath: _sakuraPhoto,
-        photoCredit: _sakuraCredit,
+        photoCredit: sakuraCredit,
       ),
       PostCard(
         userName: 'Kim Chaewon',
@@ -142,7 +132,7 @@ class _NewsfeedScreenState extends State<NewsfeedScreen>
         avatarImage: _winterAvatar,
         currentUserAvatarImage: _myAvatar,
         imagePath: _winterPost,
-        photoCredit: _winterCredit,
+        photoCredit: winterCredit,
       ),
     ];
   }
