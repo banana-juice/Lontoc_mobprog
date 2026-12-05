@@ -245,24 +245,28 @@ class _ProfileScreenState extends State<ProfileScreen> {
           post: 'Student',
           description: 'Learning Flutter in Mobile Programming',
           icon: Icons.work,
+          atProfiles: true,
         ),
         CustomInfo(
           name: 'Education',
           post: 'College student',
           description: 'Taking Mobile Programming this semester',
           icon: Icons.school,
+          atProfiles: true,
         ),
         CustomInfo(
           name: 'Hobbies',
           post: 'Listening to K-pop',
           description: 'Building apps and collecting idol photos',
           icon: Icons.music_note,
+          atProfiles: true,
         ),
         CustomInfo(
           name: 'Favorite groups',
           post: 'NewJeans, aespa, TWICE',
           description: 'Also listens to LE SSERAFIM',
           icon: Icons.favorite,
+          atProfiles: true,
         ),
       ],
     );

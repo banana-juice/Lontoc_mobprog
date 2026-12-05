@@ -6,17 +6,22 @@ import 'package:material_ui/material_ui.dart';
 ///
 /// Shows the image (network URL or asset path) inside a [CircleAvatar].
 /// If no image is given or it fails to load, it falls back to the
-/// user's initials.
+/// user's initials, or to [fallbackIcon] when one is given.
 class UserAvatar extends StatelessWidget {
   final String? imagePath;
   final String userName;
   final double radius;
+
+  /// Shown instead of the initials when there is no usable image
+  /// (for example a person icon on the notification list).
+  final IconData? fallbackIcon;
 
   const UserAvatar({
     super.key,
     this.imagePath,
     this.userName = '',
     this.radius = 20,
+    this.fallbackIcon,
   });
 
   String get _initials {
@@ -40,14 +45,16 @@ class UserAvatar extends StatelessWidget {
           : AssetImage(path) as ImageProvider;
     }
 
-    final initialsText = Text(
-      _initials.isEmpty ? '?' : _initials,
-      style: TextStyle(
-        color: appTextLight,
-        fontWeight: FontWeight.bold,
-        fontSize: r * 0.8,
-      ),
-    );
+    final Widget initialsText = fallbackIcon != null
+        ? Icon(fallbackIcon, color: appTextLight, size: r * 1.2)
+        : Text(
+            _initials.isEmpty ? '?' : _initials,
+            style: TextStyle(
+              color: appTextLight,
+              fontWeight: FontWeight.bold,
+              fontSize: r * 0.8,
+            ),
+          );
 
     // The photos are tall portraits, so crop towards the top (the face)
     // instead of the default center crop.
